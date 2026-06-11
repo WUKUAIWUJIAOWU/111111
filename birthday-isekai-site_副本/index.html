@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="给昏昏宝的生日异世界纪念网站"
+    />
+    <title>给昏昏宝的夏日异世界</title>
+    <link rel="preload" as="image" href="./assets/isekai-festival-hero-bustling.png" />
+    <link rel="stylesheet" href="./styles.css?v=firework-contain1" />
+  </head>
+  <body>
+    <audio id="bgm" loop preload="none" data-src="./assets/bgm-meteor.m4a"></audio>
+
+    <div class="film-grain" aria-hidden="true"></div>
+    <div class="petals" aria-hidden="true"></div>
+    <div class="cinema-stage" aria-hidden="true">
+      <div class="cinema-stage__glow"></div>
+      <div class="cinema-stage__beam"></div>
+      <div class="cinema-progress"><span></span></div>
+    </div>
+    <div class="portal-transition" aria-hidden="true">
+      <div class="portal-transition__ring"></div>
+      <div class="portal-transition__sparkles"></div>
+    </div>
+    <div class="scene-controls" aria-label="场景切换">
+      <button type="button" id="prevScene" aria-label="上一幕">↑</button>
+      <button type="button" id="nextScene" aria-label="下一幕">↓</button>
+    </div>
+    <nav class="nav" aria-label="页面导航">
+      <a href="#gate">入口</a>
+      <a href="#letter">车票</a>
+      <a href="#memories">灯笼</a>
+      <a href="#finale">烟火</a>
+      <a href="#omikuji">抽签</a>
+      <a href="#ending">终幕</a>
+    </nav>
+    <button class="music-dock" type="button" id="musicDock" aria-label="播放背景音乐">
+      <span aria-hidden="true"></span>
+      <b>流星</b>
+    </button>
+
+    <header class="hero scene scene--hero" id="top" data-scene="0">
+      <div class="hero__image" aria-hidden="true"></div>
+
+      <section class="hero__content" aria-labelledby="site-title">
+        <p class="kicker">2026.06.12 / Summer Festival Isekai</p>
+        <h1 id="site-title">昏昏宝误入理性世界</h1>
+        <p class="hero__copy">
+          今晚的灯笼、烟火和绣球花都悄悄偏向你。穿过鸟居以后，夏天会把我想说的话，一盏一盏递到你手里。
+        </p>
+        <div class="hero__actions">
+          <a class="button button--primary" href="#gate">走进鸟居</a>
+          <button class="button button--ghost" type="button" id="musicToggle">
+            播放流星
+          </button>
+        </div>
+      </section>
+      <div class="scroll-hint" aria-hidden="true">Hydrangea Gate</div>
+    </header>
+
+    <main>
+      <section
+        class="chapter gate scene scene--gate"
+        id="gate"
+        aria-labelledby="gate-title"
+        data-scene="1"
+      >
+        <div class="chapter__inner two-col">
+          <div>
+            <p class="eyebrow">Chapter 01</p>
+            <h2 id="gate-title">鸟居后的第一道问题</h2>
+            <p>
+              夏日祭的入口忽然变成粉色。检票处的小灯笼轻轻晃了一下，问你：如果这是一个关于我们的故事，它是从哪一天开始发光的？
+            </p>
+          </div>
+          <div class="quiz-panel" data-quiz="start">
+            <p class="quiz-panel__question">我们认识的日期是？</p>
+            <div class="choice-grid">
+              <button type="button" data-answer="wrong">2025年6月28日</button>
+              <button type="button" data-answer="right">2025年7月14日</button>
+              <button type="button" data-answer="wrong">2025年9月03日</button>
+            </div>
+            <p class="quiz-panel__result" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="chapter letter locked scene scene--letter"
+        id="letter"
+        aria-labelledby="letter-title"
+        data-scene="2"
+      >
+        <div class="chapter__inner">
+          <p class="eyebrow">Chapter 02</p>
+          <h2 id="letter-title">去往生日祭典的车票</h2>
+          <article class="ticket-card" id="birthdayTicket">
+            <div class="ticket-card__stamp" aria-hidden="true">已检票</div>
+            <div class="ticket-card__stub">
+              <span>BOARDING</span>
+              <strong>06.12</strong>
+            </div>
+            <div class="ticket-card__body">
+              <p class="ticket-card__route">现实世界 → 昏昏宝的夏夜异世界</p>
+              <dl>
+                <div>
+                  <dt>旅客</dt>
+                  <dd>昏昏宝</dd>
+                </div>
+                <div>
+                  <dt>相遇</dt>
+                  <dd>2025.07.14</dd>
+                </div>
+                <div>
+                  <dt>同行</dt>
+                  <dd>2025.10.21</dd>
+                </div>
+              </dl>
+              <p>
+                这张车票只在今天有效。它不去很远的地方，只带你经过粉色灯笼、照片烟火和一支生日签，最后停在我很认真想告诉你的那一句话旁边。
+              </p>
+              <p class="ticket-card__note">
+                检票备注：旅途中可以迷路、可以发呆、可以慢慢走。反正今晚的风会把你送到我这里。
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section
+        class="chapter memories locked scene scene--memories"
+        id="memories"
+        aria-labelledby="memories-title"
+        data-scene="3"
+      >
+        <div class="chapter__inner">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Chapter 03</p>
+              <h2 id="memories-title">灯笼小巷</h2>
+            </div>
+            <div class="quiz-chip" data-quiz="love">
+              <span>第一天见面</span>
+              <button type="button" data-answer="wrong">2025.11.09</button>
+              <button type="button" data-answer="right">2025.12.21</button>
+              <button type="button" data-answer="wrong">2025.12.03</button>
+            </div>
+          </div>
+
+          <div class="lantern-alley locked-album" style="--alley-light: 0">
+            <div class="lantern-path" aria-hidden="true"></div>
+            <button
+              class="lantern-card"
+              type="button"
+              data-lantern-note="第一站"
+              data-lantern-title="鸟居口：初见昏昏宝"
+              data-lantern-text="故事不是忽然开始的。是从看见你的那一刻起，世界慢慢多了一盏灯。"
+            >
+              <span></span>
+              <strong>鸟居口</strong>
+              <small>初见昏昏宝</small>
+            </button>
+            <button
+              class="lantern-card"
+              type="button"
+              data-lantern-note="第二站"
+              data-lantern-title="面具摊：可爱昏昏宝"
+              data-lantern-text="你可爱的地方不是装出来的，是你认真、迷糊、撒娇和发呆的时候，都会自己跑出来。"
+            >
+              <span></span>
+              <strong>面具摊</strong>
+              <small>可爱昏昏宝</small>
+            </button>
+            <button
+              class="lantern-card"
+              type="button"
+              data-lantern-note="第三站"
+              data-lantern-title="苹果糖摊：被偏心的昏昏宝"
+              data-lantern-text="如果今天有一颗最甜的苹果糖，我会先递给你。不是因为节日，是因为我本来就偏心你。"
+            >
+              <span></span>
+              <strong>苹果糖摊</strong>
+              <small>被偏心的昏昏宝</small>
+            </button>
+            <button
+              class="lantern-card"
+              type="button"
+              data-lantern-note="第四站"
+              data-lantern-title="金鱼摊：想陪着的昏昏宝"
+              data-lantern-text="我想陪你过很多慢慢的日子。热闹的时候一起笑，安静的时候也不用急着说话。"
+            >
+              <span></span>
+              <strong>金鱼摊</strong>
+              <small>想陪着的昏昏宝</small>
+            </button>
+            <button
+              class="lantern-card"
+              type="button"
+              data-lantern-note="第五站"
+              data-lantern-title="风铃架：未来的昏昏宝"
+              data-lantern-text="以后还有很多风会吹过来。每一次响起的时候，我都想和你站在同一边听。"
+            >
+              <span></span>
+              <strong>风铃架</strong>
+              <small>未来的昏昏宝</small>
+            </button>
+
+            <aside class="tanzaku-card" id="lanternNote" aria-live="polite">
+              <p class="tanzaku-card__label">短册纸条</p>
+              <h3>等你点亮第一盏灯</h3>
+              <p>小巷还没有亮起来，纸条也还藏在风里。</p>
+            </aside>
+            <p class="lantern-finale" id="lanternFinale">
+              原来这条小巷的尽头，不是祭典，是我一直想走向你。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="chapter finale scene scene--finale"
+        id="finale"
+        aria-labelledby="finale-title"
+        data-scene="4"
+      >
+        <canvas id="fireworks" aria-hidden="true"></canvas>
+        <div class="chapter__inner finale__content">
+          <p class="eyebrow">Chapter 04</p>
+          <h2 id="finale-title">照片烟火</h2>
+          <p>
+            每点一次，烟火会从夜空里抽出一张照片。照片落下来之前，我先替它说一句：这个瞬间，我想和你一起保存。
+          </p>
+          <button class="button button--primary" type="button" id="fireworkButton">
+            抽一朵照片烟火
+          </button>
+          <div class="firework-photo-stage" aria-live="polite">
+            <div class="firework-photo-card" id="fireworkPhotoCard">
+              <div
+                class="firework-photo-card__image"
+                id="fireworkPhotoImage"
+                data-placeholder="照片烟火"
+              ></div>
+              <p id="fireworkPhotoCaption">每点一次，烟火会送来一张照片。</p>
+            </div>
+            <p class="firework-memory-line" id="fireworkMemoryLine">
+              等第一朵烟火升起来，回忆会自己找到位置。
+            </p>
+            <div class="firework-photo-strip" id="fireworkPhotoStrip" aria-label="已抽出的照片"></div>
+          </div>
+          <p class="final-wish" id="finalWish">生日快乐，昏昏宝。</p>
+        </div>
+      </section>
+
+      <section
+        class="chapter omikuji scene scene--omikuji"
+        id="omikuji"
+        aria-labelledby="omikuji-title"
+        data-scene="5"
+      >
+        <div class="chapter__inner two-col">
+          <div>
+            <p class="eyebrow">Chapter 05</p>
+            <h2 id="omikuji-title">最后一支生日签</h2>
+            <p>
+              祭典快要结束前，还有一支签留给你。抽一次，看看异世界把哪句祝福放进你的手心。
+            </p>
+            <button class="button button--primary" type="button" id="drawFortune">
+              抽一支生日签
+            </button>
+          </div>
+          <div class="fortune-card" aria-live="polite">
+            <p class="fortune-card__label">今日签文</p>
+            <h3 id="fortuneTitle">等待灯笼亮起</h3>
+            <p id="fortuneText">
+              签筒正在轻轻晃动，粉色纸签还没有展开。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="chapter ending scene scene--ending"
+        id="ending"
+        aria-labelledby="ending-title"
+        data-scene="6"
+      >
+        <div class="chapter__inner ending__content">
+          <p class="eyebrow">Final Chapter</p>
+          <h2 id="ending-title">终幕放映室</h2>
+          <p>最后按下放映键。灯会暗下来，花会慢慢散开，今晚就停在一张复古动画里的生日镜头里。</p>
+          <button class="button button--primary" type="button" id="endingButton">
+            结束放映
+          </button>
+          <p class="ending__status" id="endingStatus" aria-live="polite"></p>
+          <figure class="ending-card" id="endingCard">
+            <img
+              id="endingImage"
+              src="./assets/finale-anime-pig-v1-hydrangea-light.png"
+              alt="昏昏宝的复古动漫终幕图"
+            />
+            <figcaption id="endingCaption">爱你小猪</figcaption>
+          </figure>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>认识于 2025.07.14 / 在一起于 2025.10.21 / 生日快乐 06.12</p>
+    </footer>
+
+    <script src="./script.js?v=ritual-copy1"></script>
+  </body>
+</html>
